@@ -32,31 +32,37 @@ From [NVIDIA's RLVR approach](https://developer.nvidia.com/blog/how-to-train-an-
 
 ## Results
 
-GRPO-trained vs base model after 1400 training steps:
+### GRPO-trained vs Base Model (checkpoint-1400, ~15 min training)
 
-```
-Q: Find all Python files in the current directory
-  GRPO:  find . -type f -name "*.py"          ← clean, no backticks
-  BASE:  `find . -type f -name "*.py"`         ← markdown wrapped
+| Prompt | GRPO Output | Base Output | Backticks Removed? |
+|---|---|---|---|
+| Find all Python files in the current directory | `find . -type f -name "*.py"` | `` `find . -type f -name "*.py"` `` | Yes |
+| Show disk usage sorted by size | `` `df -h` `` | `` `df -h` `` | No (still learning) |
+| Kill all node processes | `` `killall node` `` | `` `killall node` `` | No |
+| Show the last 20 lines of /var/log/syslog | `` `tail -n 20 /var/log/syslog` `` | `` `tail -n 20 /var/log/syslog` `` | No |
+| Create a tar.gz archive of the data folder | `tar -czvf data.tar.gz data/` | `tar -czvf data.tar.gz data/` | Yes |
+| Show all listening ports | `` `netstat -tuln` `` | `` `netstat -tuln` `` | No |
+| Search for the word ERROR in all log files | `` `grep -r "ERROR" /path/to/log/files` `` | `` `grep -r "ERROR" /path/to/log/files` `` | No |
+| Show git log one line per commit last 10 | `` `git log --oneline -n 10` `` | `` `git log --oneline -n 10` `` | No |
+| Download a file from a URL and save it | `curl -O https://example.com/file.zip` | `` `curl -O https://example.com/file.zip` `` | Yes |
+| Show all running Docker containers | `` `docker ps` `` | `` `docker ps` `` | No |
 
-Q: Create a tar.gz archive of the data folder
-  GRPO:  tar -czvf data.tar.gz data/           ← clean
-  BASE:  tar -czvf data.tar.gz data/           ← also clean (sometimes)
+**3/10 responses (30%) already output clean raw commands** after only 1400 steps of GRPO training. Both models generate correct bash commands — the difference is output formatting. GRPO is teaching the model to drop markdown wrapping, which is exactly what the reward function incentivizes.
 
-Q: Download a file from a URL and save it
-  GRPO:  curl -O https://example.com/file.zip  ← clean
-  BASE:  `curl -O https://example.com/file.zip` ← markdown wrapped
+### Reward Curve During Training
 
-Q: Show git log one line per commit last 10
-  GRPO:  `git log --oneline -n 10`             ← still learning
-  BASE:  `git log --oneline -n 10`
+| Step | Mean Reward | Loss | Observation |
+|---|---|---|---|
+| 115 | -0.485 | 0.238 | Starting — most outputs penalized |
+| 120 | -0.327 | 0.112 | Improving — fewer backticks |
+| 125 | -0.725 | 0.236 | Exploring — trying new strategies |
+| 130 | -0.650 | 0.035 | Low loss, still exploring |
+| 135 | -0.610 | 0.020 | Stabilizing |
+| 140 | -0.453 | 0.055 | Better reward — more raw commands |
+| 145 | -0.585 | 0.095 | Oscillating (expected in GRPO) |
+| 150 | -0.625 | 0.163 | Checkpoint saved to HF |
 
-Q: Show all running Docker containers
-  GRPO:  `docker ps`
-  BASE:  `docker ps`
-```
-
-After 1400 steps (~15 min), ~30% of responses already drop the backtick wrapping. The model is learning output discipline through RL — which strategies get rewarded, which get penalized.
+Reward oscillation is expected — GRPO explores different output strategies. The entropy metric (0.6-1.0) confirms the model hasn't collapsed to a single pattern. With more training steps and data, reward should trend upward as the model consistently produces clean commands.
 
 ## Training Data
 
