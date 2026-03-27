@@ -1,0 +1,194 @@
+{"request": "Find all Python files", "command": "find . -name '*.py' -type f", "category": "file_search"}
+{"request": "Find files larger than 100MB", "command": "find / -size +100M -type f", "category": "file_search"}
+{"request": "Find all .log files modified in last 7 days", "command": "find . -name '*.log' -mtime -7", "category": "file_search"}
+{"request": "Find all empty directories", "command": "find . -type d -empty", "category": "file_search"}
+{"request": "Find files owned by root", "command": "find / -user root -type f 2>/dev/null | head -20", "category": "file_search"}
+{"request": "Find all symlinks in /usr", "command": "find /usr -type l", "category": "file_search"}
+{"request": "Find duplicate files by name", "command": "find . -type f | awk -F/ '{print $NF}' | sort | uniq -d", "category": "file_search"}
+{"request": "Find files with specific permissions 777", "command": "find . -perm 777 -type f", "category": "file_search"}
+{"request": "Find all files except .git directory", "command": "find . -not -path './.git/*' -type f", "category": "file_search"}
+{"request": "Find recently accessed files in the last hour", "command": "find . -amin -60 -type f", "category": "file_search"}
+{"request": "Count lines in all Python files", "command": "find . -name '*.py' -exec cat {} + | wc -l", "category": "text_processing"}
+{"request": "Replace foo with bar in config.yaml", "command": "sed -i 's/foo/bar/g' config.yaml", "category": "text_processing"}
+{"request": "Extract all email addresses from a file", "command": "grep -oE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}' file.txt", "category": "text_processing"}
+{"request": "Sort a CSV file by the second column", "command": "sort -t',' -k2 data.csv", "category": "text_processing"}
+{"request": "Remove blank lines from a file", "command": "sed -i '/^$/d' file.txt", "category": "text_processing"}
+{"request": "Count unique words in a file", "command": "tr ' ' '\\n' < file.txt | sort | uniq -c | sort -rn", "category": "text_processing"}
+{"request": "Extract column 3 from a TSV file", "command": "cut -f3 data.tsv", "category": "text_processing"}
+{"request": "Convert tabs to spaces in a file", "command": "expand -t 4 file.txt > file_spaces.txt", "category": "text_processing"}
+{"request": "Show the 10 most common words in a file", "command": "tr ' ' '\\n' < file.txt | sort | uniq -c | sort -rn | head -10", "category": "text_processing"}
+{"request": "Remove trailing whitespace from all Python files", "command": "find . -name '*.py' -exec sed -i 's/[[:space:]]*$//' {} +", "category": "text_processing"}
+{"request": "Join two files side by side", "command": "paste file1.txt file2.txt", "category": "text_processing"}
+{"request": "Show disk usage sorted by size", "command": "du -sh * | sort -rh", "category": "system_info"}
+{"request": "Show memory usage", "command": "free -h", "category": "system_info"}
+{"request": "Show CPU info", "command": "lscpu", "category": "system_info"}
+{"request": "Show all listening ports", "command": "ss -tlnp", "category": "system_info"}
+{"request": "Show system uptime", "command": "uptime", "category": "system_info"}
+{"request": "Show kernel version", "command": "uname -r", "category": "system_info"}
+{"request": "Show all mounted filesystems", "command": "df -hT", "category": "system_info"}
+{"request": "Show top 10 memory consuming processes", "command": "ps aux --sort=-%mem | head -11", "category": "system_info"}
+{"request": "Show all USB devices", "command": "lsusb", "category": "system_info"}
+{"request": "Show system load average", "command": "cat /proc/loadavg", "category": "system_info"}
+{"request": "Show all running services", "command": "systemctl list-units --type=service --state=running", "category": "system_info"}
+{"request": "Check if a specific port is open", "command": "netstat -tlnp | grep :8080", "category": "system_info"}
+{"request": "Kill all node processes", "command": "pkill -f node", "category": "process_management"}
+{"request": "Find process using port 3000", "command": "lsof -i :3000", "category": "process_management"}
+{"request": "Run a command in the background", "command": "nohup python3 server.py > output.log 2>&1 &", "category": "process_management"}
+{"request": "Show process tree", "command": "pstree -p", "category": "process_management"}
+{"request": "Send SIGTERM to process 1234", "command": "kill -15 1234", "category": "process_management"}
+{"request": "Find zombie processes", "command": "ps aux | awk '$8==\"Z\"'", "category": "process_management"}
+{"request": "Limit CPU usage of a process", "command": "cpulimit -p 1234 -l 50", "category": "process_management"}
+{"request": "Run command with low priority", "command": "nice -n 19 ./heavy_task.sh", "category": "process_management"}
+{"request": "Show all processes for user john", "command": "ps -u john", "category": "process_management"}
+{"request": "Monitor a process in real time", "command": "top -p 1234", "category": "process_management"}
+{"request": "Show git log one line per commit", "command": "git log --oneline -10", "category": "git_operations"}
+{"request": "Show all branches", "command": "git branch -a", "category": "git_operations"}
+{"request": "Stash current changes", "command": "git stash", "category": "git_operations"}
+{"request": "Create a new branch and switch to it", "command": "git checkout -b feature/new-feature", "category": "git_operations"}
+{"request": "Show diff of staged changes", "command": "git diff --cached", "category": "git_operations"}
+{"request": "Undo last commit keeping changes", "command": "git reset --soft HEAD~1", "category": "git_operations"}
+{"request": "Show who changed each line of a file", "command": "git blame README.md", "category": "git_operations"}
+{"request": "Cherry pick a specific commit", "command": "git cherry-pick abc1234", "category": "git_operations"}
+{"request": "Show all tags", "command": "git tag -l", "category": "git_operations"}
+{"request": "Squash last 3 commits", "command": "git rebase -i HEAD~3", "category": "git_operations"}
+{"request": "Show files changed in last commit", "command": "git diff --name-only HEAD~1", "category": "git_operations"}
+{"request": "Clean untracked files", "command": "git clean -fd", "category": "git_operations"}
+{"request": "List all running containers", "command": "docker ps", "category": "docker"}
+{"request": "List all containers including stopped", "command": "docker ps -a", "category": "docker"}
+{"request": "Build a Docker image", "command": "docker build -t myapp .", "category": "docker"}
+{"request": "Run a container with port mapping", "command": "docker run -d -p 8080:80 nginx", "category": "docker"}
+{"request": "Show container logs", "command": "docker logs -f container_name", "category": "docker"}
+{"request": "Remove all stopped containers", "command": "docker container prune -f", "category": "docker"}
+{"request": "Execute a command in a running container", "command": "docker exec -it container_name bash", "category": "docker"}
+{"request": "Show Docker disk usage", "command": "docker system df", "category": "docker"}
+{"request": "Pull an image from registry", "command": "docker pull python:3.11-slim", "category": "docker"}
+{"request": "Stop all running containers", "command": "docker stop $(docker ps -q)", "category": "docker"}
+{"request": "Remove all unused images", "command": "docker image prune -a -f", "category": "docker"}
+{"request": "Show container resource usage", "command": "docker stats --no-stream", "category": "docker"}
+{"request": "Check if a host is reachable", "command": "ping -c 4 google.com", "category": "networking"}
+{"request": "Show all network interfaces", "command": "ip addr show", "category": "networking"}
+{"request": "Download a file with curl", "command": "curl -O https://example.com/file.tar.gz", "category": "networking"}
+{"request": "Show DNS records for a domain", "command": "dig example.com", "category": "networking"}
+{"request": "Trace route to a host", "command": "traceroute google.com", "category": "networking"}
+{"request": "Show active network connections", "command": "ss -tunap", "category": "networking"}
+{"request": "Test if a specific port is open on a host", "command": "nc -zv hostname 443", "category": "networking"}
+{"request": "Show public IP address", "command": "curl -s ifconfig.me", "category": "networking"}
+{"request": "Download a file with wget", "command": "wget -q https://example.com/data.zip", "category": "networking"}
+{"request": "Show routing table", "command": "ip route show", "category": "networking"}
+{"request": "Monitor network traffic on interface eth0", "command": "tcpdump -i eth0 -c 100", "category": "networking"}
+{"request": "Resolve hostname to IP", "command": "nslookup example.com", "category": "networking"}
+{"request": "Create a tar.gz archive", "command": "tar -czf archive.tar.gz directory/", "category": "compression"}
+{"request": "Extract a tar.gz archive", "command": "tar -xzf archive.tar.gz", "category": "compression"}
+{"request": "Create a zip file", "command": "zip -r archive.zip directory/", "category": "compression"}
+{"request": "Extract a zip file", "command": "unzip archive.zip", "category": "compression"}
+{"request": "Compress a single file with gzip", "command": "gzip large_file.log", "category": "compression"}
+{"request": "List contents of a tar file without extracting", "command": "tar -tzf archive.tar.gz", "category": "compression"}
+{"request": "Extract specific file from archive", "command": "tar -xzf archive.tar.gz path/to/file", "category": "compression"}
+{"request": "Create a tar.bz2 archive", "command": "tar -cjf archive.tar.bz2 directory/", "category": "compression"}
+{"request": "Compress with maximum compression", "command": "gzip -9 file.txt", "category": "compression"}
+{"request": "Show compressed file size vs original", "command": "gzip -l file.txt.gz", "category": "compression"}
+{"request": "Make a script executable", "command": "chmod +x script.sh", "category": "permissions"}
+{"request": "Set file permissions to 644", "command": "chmod 644 file.txt", "category": "permissions"}
+{"request": "Change owner of a file", "command": "chown user:group file.txt", "category": "permissions"}
+{"request": "Recursively change permissions of a directory", "command": "chmod -R 755 directory/", "category": "permissions"}
+{"request": "Add write permission for group", "command": "chmod g+w file.txt", "category": "permissions"}
+{"request": "Remove execute permission for others", "command": "chmod o-x script.sh", "category": "permissions"}
+{"request": "Set sticky bit on a directory", "command": "chmod +t /tmp/shared", "category": "permissions"}
+{"request": "Show file permissions in octal", "command": "stat -c '%a %n' file.txt", "category": "permissions"}
+{"request": "Change owner recursively", "command": "chown -R www-data:www-data /var/www/", "category": "permissions"}
+{"request": "Set default permissions with umask", "command": "umask 022", "category": "permissions"}
+{"request": "SSH into a remote server", "command": "ssh user@192.168.1.100", "category": "ssh_remote"}
+{"request": "Copy file to remote server", "command": "scp file.txt user@host:/path/", "category": "ssh_remote"}
+{"request": "Copy directory from remote server", "command": "scp -r user@host:/remote/dir/ ./local/", "category": "ssh_remote"}
+{"request": "SSH with a specific key", "command": "ssh -i ~/.ssh/mykey user@host", "category": "ssh_remote"}
+{"request": "SSH tunnel for port forwarding", "command": "ssh -L 8080:localhost:80 user@host", "category": "ssh_remote"}
+{"request": "Run a command on remote server", "command": "ssh user@host 'ls -la /var/log'", "category": "ssh_remote"}
+{"request": "Generate SSH key pair", "command": "ssh-keygen -t ed25519 -f ~/.ssh/mykey", "category": "ssh_remote"}
+{"request": "Copy SSH key to remote host", "command": "ssh-copy-id user@host", "category": "ssh_remote"}
+{"request": "SSH with a jump host", "command": "ssh -J jump@bastion user@target", "category": "ssh_remote"}
+{"request": "Sync directory to remote with rsync", "command": "rsync -avz ./local/ user@host:/remote/", "category": "ssh_remote"}
+{"request": "Create a virtual environment", "command": "python3 -m venv .venv", "category": "python_env"}
+{"request": "Activate virtual environment", "command": "source .venv/bin/activate", "category": "python_env"}
+{"request": "Install requirements", "command": "pip install -r requirements.txt", "category": "python_env"}
+{"request": "Freeze current packages", "command": "pip freeze > requirements.txt", "category": "python_env"}
+{"request": "Run a Python script", "command": "python3 app.py", "category": "python_env"}
+{"request": "Start a Python HTTP server", "command": "python3 -m http.server 8000", "category": "python_env"}
+{"request": "Run pytest with verbose output", "command": "pytest -v tests/", "category": "python_env"}
+{"request": "Check Python version", "command": "python3 --version", "category": "python_env"}
+{"request": "Install a specific package version", "command": "pip install 'flask==2.3.0'", "category": "python_env"}
+{"request": "Show installed packages", "command": "pip list", "category": "python_env"}
+{"request": "Run Python module as script", "command": "python3 -m json.tool data.json", "category": "python_env"}
+{"request": "Profile a Python script", "command": "python3 -m cProfile app.py", "category": "python_env"}
+{"request": "Edit crontab", "command": "crontab -e", "category": "cron_scheduling"}
+{"request": "List all cron jobs", "command": "crontab -l", "category": "cron_scheduling"}
+{"request": "Run a script every hour", "command": "echo '0 * * * * /path/to/script.sh' | crontab -", "category": "cron_scheduling"}
+{"request": "Run a backup every day at 2am", "command": "echo '0 2 * * * /path/to/backup.sh' | crontab -", "category": "cron_scheduling"}
+{"request": "Show system cron jobs", "command": "ls -la /etc/cron.d/", "category": "cron_scheduling"}
+{"request": "Run a job every 5 minutes", "command": "echo '*/5 * * * * /path/to/check.sh' | crontab -", "category": "cron_scheduling"}
+{"request": "Add a new user", "command": "useradd -m -s /bin/bash newuser", "category": "user_management"}
+{"request": "Set password for a user", "command": "passwd username", "category": "user_management"}
+{"request": "Add user to a group", "command": "usermod -aG docker username", "category": "user_management"}
+{"request": "Show current user", "command": "whoami", "category": "user_management"}
+{"request": "Show all users", "command": "cat /etc/passwd | cut -d: -f1", "category": "user_management"}
+{"request": "Switch to another user", "command": "su - username", "category": "user_management"}
+{"request": "Show groups for current user", "command": "groups", "category": "user_management"}
+{"request": "Lock a user account", "command": "usermod -L username", "category": "user_management"}
+{"request": "Delete a user and home directory", "command": "userdel -r username", "category": "user_management"}
+{"request": "Show last login times", "command": "lastlog", "category": "user_management"}
+{"request": "Show disk partitions", "command": "lsblk", "category": "disk_management"}
+{"request": "Check filesystem for errors", "command": "fsck /dev/sda1", "category": "disk_management"}
+{"request": "Show inode usage", "command": "df -i", "category": "disk_management"}
+{"request": "Find largest directories", "command": "du -sh */ | sort -rh | head -10", "category": "disk_management"}
+{"request": "Show disk I/O statistics", "command": "iostat -x 1 3", "category": "disk_management"}
+{"request": "Mount a USB drive", "command": "mount /dev/sdb1 /mnt/usb", "category": "disk_management"}
+{"request": "Unmount a filesystem", "command": "umount /mnt/usb", "category": "disk_management"}
+{"request": "Show swap usage", "command": "swapon --show", "category": "disk_management"}
+{"request": "Create a swap file", "command": "dd if=/dev/zero of=/swapfile bs=1G count=4 && mkswap /swapfile && swapon /swapfile", "category": "disk_management"}
+{"request": "Check disk SMART status", "command": "smartctl -a /dev/sda", "category": "disk_management"}
+{"request": "Update package list", "command": "apt update", "category": "package_management"}
+{"request": "Install a package", "command": "apt install -y nginx", "category": "package_management"}
+{"request": "Remove a package", "command": "apt remove nginx", "category": "package_management"}
+{"request": "Search for a package", "command": "apt search nodejs", "category": "package_management"}
+{"request": "Show installed packages", "command": "dpkg -l", "category": "package_management"}
+{"request": "Upgrade all packages", "command": "apt upgrade -y", "category": "package_management"}
+{"request": "Show package info", "command": "apt show nginx", "category": "package_management"}
+{"request": "Clean package cache", "command": "apt clean", "category": "package_management"}
+{"request": "Add a PPA repository", "command": "add-apt-repository ppa:deadsnakes/ppa", "category": "package_management"}
+{"request": "Install a .deb file", "command": "dpkg -i package.deb", "category": "package_management"}
+{"request": "Show last 50 lines of syslog", "command": "tail -n 50 /var/log/syslog", "category": "log_analysis"}
+{"request": "Follow a log file in real time", "command": "tail -f /var/log/app.log", "category": "log_analysis"}
+{"request": "Search for errors in logs", "command": "grep -i error /var/log/syslog", "category": "log_analysis"}
+{"request": "Show logs from last boot", "command": "journalctl -b", "category": "log_analysis"}
+{"request": "Show logs for a specific service", "command": "journalctl -u nginx", "category": "log_analysis"}
+{"request": "Count error occurrences by type", "command": "grep -i error /var/log/app.log | sort | uniq -c | sort -rn", "category": "log_analysis"}
+{"request": "Show logs from last hour", "command": "journalctl --since '1 hour ago'", "category": "log_analysis"}
+{"request": "Rotate logs manually", "command": "logrotate -f /etc/logrotate.conf", "category": "log_analysis"}
+{"request": "Show failed SSH login attempts", "command": "grep 'Failed password' /var/log/auth.log", "category": "log_analysis"}
+{"request": "Show access log statistics", "command": "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -20", "category": "log_analysis"}
+{"request": "Pretty print a JSON file", "command": "python3 -m json.tool data.json", "category": "json_yaml"}
+{"request": "Extract a field from JSON with jq", "command": "cat data.json | jq '.name'", "category": "json_yaml"}
+{"request": "Merge two JSON files", "command": "jq -s '.[0] * .[1]' file1.json file2.json", "category": "json_yaml"}
+{"request": "Format YAML with yq", "command": "yq eval '.' config.yaml", "category": "json_yaml"}
+{"request": "Convert YAML to JSON", "command": "yq eval -o=json config.yaml", "category": "json_yaml"}
+{"request": "Generate a random password", "command": "openssl rand -base64 32", "category": "security"}
+{"request": "Check SSL certificate of a domain", "command": "openssl s_client -connect example.com:443 -servername example.com", "category": "security"}
+{"request": "Hash a file with SHA256", "command": "sha256sum file.txt", "category": "security"}
+{"request": "Show all open ports", "command": "nmap -sT localhost", "category": "security"}
+{"request": "Check file integrity with md5", "command": "md5sum file.txt", "category": "security"}
+{"request": "Encrypt a file with GPG", "command": "gpg -c sensitive_file.txt", "category": "security"}
+{"request": "Show failed login attempts", "command": "faillog -a", "category": "security"}
+{"request": "List all SUID files", "command": "find / -perm -4000 -type f 2>/dev/null", "category": "security"}
+{"request": "Check for rootkits", "command": "rkhunter --check", "category": "security"}
+{"request": "Show active firewall rules", "command": "iptables -L -n", "category": "security"}
+{"request": "Show current date and time", "command": "date", "category": "misc_oneliners"}
+{"request": "Show calendar for current month", "command": "cal", "category": "misc_oneliners"}
+{"request": "Generate a UUID", "command": "uuidgen", "category": "misc_oneliners"}
+{"request": "Calculate an expression", "command": "echo $((42 * 17 + 3))", "category": "misc_oneliners"}
+{"request": "Show PATH directories one per line", "command": "echo $PATH | tr ':' '\\n'", "category": "misc_oneliners"}
+{"request": "Create a sequence of numbers", "command": "seq 1 10", "category": "misc_oneliners"}
+{"request": "Repeat a command 5 times", "command": "for i in $(seq 1 5); do echo \"Run $i\"; done", "category": "misc_oneliners"}
+{"request": "Sleep for 5 seconds", "command": "sleep 5", "category": "misc_oneliners"}
+{"request": "Show file type", "command": "file unknown_file", "category": "misc_oneliners"}
+{"request": "Base64 encode a string", "command": "echo -n 'hello' | base64", "category": "misc_oneliners"}
+{"request": "Base64 decode a string", "command": "echo 'aGVsbG8=' | base64 -d", "category": "misc_oneliners"}
+{"request": "Show history of commands", "command": "history | tail -20", "category": "misc_oneliners"}
